@@ -255,11 +255,30 @@
                           ) {
                               actions = `<button class="small-btn primary" onclick="setPickup('${esc(pickup.id || pickup.pickupID)}', 'Completed')">Complete Pickup</button><button class="small-btn ghost dark-ghost" onclick="setPickup('${esc(pickup.id || pickup.pickupID)}', 'Cancelled')">Cancel</button>`;
                           }
+                          if (
+                              isCustomer() &&
+                              pickup.status === "Completed" &&
+                              window.XTechPickupInvoiceUi
+                          ) {
+                              actions = window.XTechPickupInvoiceUi.invoiceButton(pickup);
+                          }
                           return `<tr><td>${fmtDateTime(pickup.createdAt)}</td><td><strong>${esc(pickup.pickupID)}</strong></td><td>${esc(pickup.customerName || customerNameFor(pickup.customerID, "Walk-in / No registered customer"))}</td><td>${fmtDate(pickup.requestedDate)}</td><td>${badge(pickup.status)}</td><td>${itemSummary(pickup.items)}<small class="table-subtext">Total ordered: ${Number(pickup.totalQuantity ?? (pickup.items || []).reduce((sum, item) => sum + Number(item.quantity || 0), 0))}</small></td>${isCustomer() ? `<td><strong>${esc(money(pickup.totalCents, "Price not recorded"))}</strong></td>` : ""}<td class="wrap-cell">${esc(pickup.notes || "—")}</td><td>${actions}</td></tr>`;
                       })
                       .join("")
                 : `<tr><td colspan="${isCustomer() ? 9 : 8}"><div class="table-empty">No pickup requests match the current filters.</div></td></tr>`;
         }
+
+        $("pickupTable").addEventListener("click", (event) => {
+            const button = event.target.closest("[data-pickup-invoice]");
+            if (button && isCustomer() && window.XTechPickupInvoiceUi) {
+                window.XTechPickupInvoiceUi.openInvoice({
+                    id: button.dataset.pickupInvoice,
+                    api,
+                    getProfile,
+                    toast
+                });
+            }
+        });
 
         ["pickupSearch", "pickupStatusFilter", "pickupFrom", "pickupTo"].forEach((id) =>
             $(id).addEventListener("input", renderPickups)
