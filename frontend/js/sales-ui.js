@@ -162,6 +162,14 @@
                 showOverrideField();
                 renderSaleFormItems();
                 renderSales();
+                if (window.XTechPickupInvoiceUi) {
+                    await window.XTechPickupInvoiceUi.loadAdminInvoices({
+                        $,
+                        api,
+                        getProfile,
+                        toast
+                    });
+                }
                 await loadCustomerPricePreview();
             } catch (error) {
                 toast(error.message);
@@ -297,6 +305,18 @@
                 toast("Sale recorded successfully");
             } catch (error) {
                 setMessage("saleMessage", error.message);
+            }
+        });
+
+        $("pickupInvoiceRows")?.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-pickup-invoice]");
+            if (button && isAdmin() && window.XTechPickupInvoiceUi) {
+                window.XTechPickupInvoiceUi.openInvoice({
+                    id: button.dataset.pickupInvoice,
+                    api,
+                    getProfile,
+                    toast
+                });
             }
         });
 

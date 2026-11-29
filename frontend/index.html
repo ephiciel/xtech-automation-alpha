@@ -1234,6 +1234,27 @@
                                 </table>
                             </div>
                         </div>
+                        <div class="card admin-only" id="pickupInvoiceCard">
+                            <h2>Completed Pickup Invoices</h2>
+                            <p class="helper-text">
+                                Invoices use the amounts saved with completed pickup orders. They do
+                                not create another stock movement or sales record.
+                            </p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Completed</th>
+                                            <th>Pickup Reference</th>
+                                            <th>Customer</th>
+                                            <th>Total</th>
+                                            <th>Invoice</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pickupInvoiceRows"></tbody>
+                                </table>
+                            </div>
+                        </div>
                     </section>
 
                     <!-- Lets the admin create and manage staff accounts -->
@@ -1760,6 +1781,7 @@
         <script src="js/customer-ui.js"></script>
         <script src="js/customer-prices-ui.js"></script>
         <script src="js/catalog-pricing-ui.js"></script>
+        <script src="js/pickup-invoice-ui.js"></script>
         <script src="js/pickup-ui.js"></script>
         <script src="js/product-lightbox.js"></script>
         <script src="js/sales-ui.js"></script>

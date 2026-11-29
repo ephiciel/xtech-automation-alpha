@@ -103,6 +103,9 @@
                 .forEach((element) => (element.style.display = role === "customer" ? "" : "none"));
             $("notificationCenter")?.classList.toggle("hidden", role !== "customer");
 
+            if ($("addPickupItem"))
+                $("addPickupItem").textContent =
+                    role === "customer" ? "Order Products" : "Add Product";
             if ($("pickupCustomerField"))
                 $("pickupCustomerField").style.display = role === "customer" ? "none" : "";
             if ($("pickupCustomerHelp")) {
